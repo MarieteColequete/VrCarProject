@@ -29,13 +29,14 @@ each repository's README:
   the game
 - **Map Kit Guide:** [docs/map-guide.md](docs/map-guide.md), building a map in the editor
 - **Technical Reference:** [docs/technical.md](docs/technical.md), how the game works
+- **Example video:** [YouTube](https://youtu.be/c_VgFDwEgMQ)
 
 ## Blog Posts
 
 1. X
 2. [XRQR Backend](blogposts/02-xrqr-backend.md)
-3. X
-4. X
+3. [From a QR Code to a 3D Model in AR](blogposts/03-qr-to-3d-model-ar.md)
+4. [Menus, VR and the Steering Wheel](blogposts/04-menus-vr-steering-wheel.md)
 5. X
 6. [Driving](blogposts/06-driving.md)
 
