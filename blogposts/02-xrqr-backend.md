@@ -1,6 +1,6 @@
 # Blog Post 2: XRQR Backend
 
-**Author:** Sergiu-Ionut Chirap (Taggerkov)
+**Author:** Taggerkov
 **Date:** November 2026
 
 XRQR is a protocol built on standard QR codes for XR devices. A code carries only an id, which the

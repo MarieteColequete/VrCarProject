@@ -9,6 +9,20 @@ All game logic is a functional ECS on a fixed 60 Hz tick, with the road users th
 threads. Godot handles rendering, physics, XR, and the editor, where the Map Kit add-on builds the
 maps.
 
+## Authors
+
+Taggerkov, Mario Cuéllar, and darioml22. The GitHub-username to name to student-number table is
+included in the WISEflow submission PDF.
+
+## AR Project
+
+Blogs 1 to 3 document the team's mobile AR project, a separate project built earlier in the course.
+It lives in its own repositories, and their documentation, including third-party credits, is in
+each repository's README:
+
+- **Unity AR Client:** [darioml22/ARproject](https://github.com/darioml22/ARproject)
+- **XRQR AR Backend:** [taggerkov/XRQR](https://gitlab.com/taggerkov/XRQR)
+
 ## Links
 
 - **User Guide:** [docs/driving-guide.md](docs/driving-guide.md), every control and how to drive
@@ -65,11 +79,6 @@ Each pack is in `vr-project-[car-sim]/assets/` with its licence and credits.
 ![The cockpit from the driver's seat, with the mirrors, the instrument cluster and the GPS tablet](docs/images/driving-guide/02-cockpit.png)
 ![The player's car from the chase view](docs/images/driving-guide/06-chase.png)
 ![A map open in the Godot editor with the Map Kit dock](docs/images/map-guide/01-editor.png)
-
-## Authors
-
-Taggerkov, Mario Cuéllar, and darioml22. The GitHub-username to name to student-number table is
-included in the WISEflow submission PDF.
 
 ## Building
 

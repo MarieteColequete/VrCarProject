@@ -40,7 +40,9 @@ recommends for XR, standalone headsets included. When an OpenXR runtime is activ
 available, the game starts in the headset and `DriverView` follows the head. Otherwise it starts
 flat, without an alert, and the mouse and the right stick turn the view. `--xr-mode off` forces the
 flat mode on a machine whose active runtime would otherwise launch, such as SteamVR. Closing the
-application from the headset's menu quits the game.
+application from the headset's menu quits the game. The seat is centred on the head, keeping the
+headset's tilt (`XRServer.center_on_hmd`), when the game starts, when the driver recentres
+(`look_reset`), and when the runtime reports a recentre.
 
 The action map (`openxr_action_map.tres`) is Godot's stock map with a Valve Index profile added.
 `DriverView` converts the motion controllers' inputs into the car's input actions, which the car
@@ -147,10 +149,11 @@ one `MultiMesh`, interpolated between ticks, with one kinematic body each in the
 The player's car collides with pedestrians there, and with road users' cars only through the
 crash system (`Impacts`). Lights drive their lamps, and parked cars are placed once.
 
-Solid objects collide by kind, defined by a `BodyType` (`scenarios/data/body_types/`), one per
-physics layer: the ground, pavements and kerbs, obstacles (houses, poles, fences, props), vehicles
-(parked cars and road users, on the traffic layer), pedestrians, and the player's car. A type sets
-the layer, its collision mask, and the surface's grip and bounce. The player's car reads the grip
+Solid objects collide by kind, defined by a `BodyType` (`scenarios/data/body_types/`): the ground
+and asphalt (both on the world layer, asphalt with the higher grip), pavements and kerbs, obstacles
+(houses, poles, fences, props), vehicles (parked cars and road users, on the traffic layer),
+pedestrians, and the player's car. A type sets the layer, its collision mask, and the surface's
+grip and bounce. The player's car reads the grip
 under each wheel. The layer also decides judging. The bake converts the boxes of obstacles,
 vehicles, and pedestrians into obstacle entities, which road users avoid and `ContactCheck`
 judges, and excludes pavements. The player's car collides as a body box 0.25 m above the ground,
@@ -160,9 +163,13 @@ at it, from the front or back.
 
 ## Threads
 
-The simulation runs on several cores. The physics step runs on its own thread (`project.godot`),
-and Jolt distributes the simulation over its own workers. Rendering stays on the main thread,
-since Godot's separate render thread is experimental and crashed the game at exit under OpenXR.
+The simulation runs on several cores. Within a tick, `WorldRunner` runs first
+(`process_physics_priority = -1000`), so the systems read the car's pose from the previous physics
+step, and the player's car then steps its plant, sensors, and control units in its own
+`_physics_process`. The physics step runs last, on its own thread (`project.godot`), overlapping
+the rendering of the frames that follow, and is synchronised at the start of the next tick. Jolt
+distributes the step over its own workers. Rendering stays on the main thread, since Godot's
+separate render thread is experimental and crashed the game at exit under OpenXR.
 
 Road users think on worker threads. Each tick, the `TrafficPipeline` copies the road users'
 columns into an `AgentTable`, evaluates the lane rules into flags over the `RouteTable` (the lanes
@@ -181,20 +188,24 @@ sequenceDiagram
 
     Note over M: Tick n starts
     M->>M: Commit traffic decided in tick n-1, in a fixed order
-    M->>P: Physics step
     M->>M: Systems return deltas, applied in order
     M->>M: TrafficPipeline fills AgentTable,<br/>lane flags and TrafficSnapshot
+    M->>W: Batches of rows
+    M->>M: Events and views
+    M->>M: Player's car: plant, sensors, control units
+    M->>P: Physics step
     par Road users think
-        M->>W: Batches of rows
         W-->>M: Decisions, kept for tick n+1
-    and Rest of the tick
-        M->>M: Events, views, rendering
+    and Physics steps the bodies
+        P-->>M: Bodies, synchronised at tick n+1
+    and Frames until the next tick
+        M->>M: Rendering, bodies interpolated
     end
     Note over M: Tick n+1 starts
 ```
 
-*One 60 Hz tick across threads. `par`: the workers decide while the main thread finishes the tick
-and renders.*
+*One 60 Hz tick across threads. `par`: the workers decide and the physics steps while the main
+thread renders.*
 
 ## Models
 
@@ -374,7 +385,7 @@ the car's motion above walking pace stalls the engine.*
 In D the automatic selects the gear from the driven wheels' speed. It shifts up later under more
 throttle, kicks down at full throttle, and holds each gear briefly to prevent hunting. With the
 driven wheels off the road (airborne or upside down), it holds its gear. The accelerator follows
-the pedal or key at a limited rate, opening fully in 0.6 s and closing in 0.125 s, so tapping a key
+the pedal or key at a limited rate, opening fully in 0.625 s and closing in 0.125 s, so tapping a key
 cruises in top gear (6th from about 80 km/h) and holding it kicks down to overtake.
 
 With `car/gearbox` set to `manual`, the same actions shift through R, N, and 1 to 6. A downshift
@@ -504,9 +515,10 @@ with the car driving towards -Z on the right-hand side of the road, in the lane 
 x = 1.75. Each scenario uses the map of the same name in `maps/`.
 
 The scenario's `ScenarioDefinition` (`definition.tres`, next to the scene) holds the id, the title,
-the menu category and difficulty, the briefing, the time limit, the scoring policy, and the car
-scene to spawn. `scenarios/catalogue.tres`, a `ScenarioCatalogue`, lists every definition in menu
-order. Menus read it and start a scenario with `ExamRunner.load_definition`.
+the menu category and difficulty, the briefing, the time limit, the scenario scene's path, the
+scoring policy, the car scene to spawn, and an optional `CarStart`. `scenarios/catalogue.tres`, a
+`ScenarioCatalogue`, lists every definition in menu order. Menus read it and start a scenario with
+`ExamRunner.load_definition`.
 
 ```mermaid
 flowchart TB

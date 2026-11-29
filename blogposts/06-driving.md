@@ -1,6 +1,6 @@
 # Blog Post 6: Driving
 
-**Author:** Sergiu-Ionut Chirap (Taggerkov)
+**Author:** Taggerkov
 **Date:** November 2026
 
 The driving side of VrCarProject, a seated driving simulator for XR built in Godot 4.7 with OpenXR.
@@ -47,12 +47,14 @@ sequenceDiagram
 
     Note over M: Tick n starts
     M->>M: Apply NPC traffic decided in tick n-1
+    M->>M: Systems return deltas, applied in order
+    M->>W: Copy columns into plain arrays
     M->>M: Player's car: plant, sensors, control units
     M->>P: Physics step
-    M->>M: Systems return deltas, applied in order
     par NPC traffic thinks
-        M->>W: Copy columns into plain arrays
         W-->>M: Decisions, kept for tick n+1
+    and Physics steps the bodies
+        P-->>M: Bodies, synced at tick n+1
     and Frames between ticks
         M->>H: Render, bodies interpolated
         M->>H: Render, bodies interpolated
@@ -60,8 +62,8 @@ sequenceDiagram
     Note over M: Tick n+1 starts
 ```
 
-*One 60 Hz tick. `par`: the NPC traffic thinks while the main thread renders the frames between
-ticks.*
+*One 60 Hz tick. `par`: the NPC traffic thinks and the physics steps while the main thread renders
+the frames between ticks.*
 
 Measured through an emulated headset at 90 Hz and a current headset's eye size, with 200 NPC cars
 added to the busy junction:
