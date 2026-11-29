@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.8.0-alpha - 2026-11-29
+
+### Changed
+
+- Find the README as the project's front page: its summary, authors, the AR project's repositories, links, blog posts, credits, screenshots and building, every control now in the User Guide
+- Follow the User Guide and the Map Kit Guide against the current build, with screenshots retaken from it
+
+### Added
+
+- Read how the game works, system by system, in the Technical Reference, with graphs of the tick, the threads, the car's layers, the gearbox, the engine, road users, an attempt, the terrain and the Map Kit
+- Read the team's DevBlog posts on the XRQR backend and on driving, under blogposts/
+
+### Fixed
+
+- See "Enter / Y: begin" on the drive briefing, which named Start, a button that does not begin the drive
+
 ## v0.7.1-alpha - 2026-11-25
 
 ### Changed
