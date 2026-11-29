@@ -36,7 +36,7 @@ each repository's README:
 1. [Initial AR Planning](blogposts/01-inital-ar-planning.md)
 2. [XRQR Backend](blogposts/02-xrqr-backend.md)
 3. [From a QR Code to a 3D Model in AR](blogposts/03-qr-to-3d-model-ar.md)
-4. [Initial VR Planning](blogposts/04-initial-vr-planning.md)
+4. [Initial VR Planning](blogposts/04-inital-vr-planning.md)
 5. [Menus, VR and the Steering Wheel](blogposts/05-menus-vr-steering-wheel.md)
 6. [Driving](blogposts/06-driving.md)
 7. [Maps and Detection system](blogposts/07-maps-and-detection-system.md)
