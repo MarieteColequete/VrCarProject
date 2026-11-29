@@ -1,5 +1,50 @@
 # Changelog
 
+## v0.8.0-alpha - 2026-11-29
+
+### Changed
+
+- Find the README as the project's front page: its summary, authors, the AR project's repositories, links, blog posts, credits, screenshots and building, every control now in the User Guide
+- Follow the User Guide and the Map Kit Guide against the current build, with screenshots retaken from it
+
+### Added
+
+- Read how the game works, system by system, in the Technical Reference, with graphs of the tick, the threads, the car's layers, the gearbox, the engine, road users, an attempt, the terrain and the Map Kit
+- Read the team's DevBlog posts on the XRQR backend and on driving, under blogposts/
+
+### Fixed
+
+- See "Enter / Y: begin" on the drive briefing, which named Start, a button that does not begin the drive
+
+## v0.7.1-alpha - 2026-11-25
+
+### Changed
+
+- See each contributor under one name in git log and blame, Taggerkov's two commit emails joined by a mailmap
+
+### Removed
+
+- Work without the GitLab pipeline and the list of trusted signing keys, part of the agent configuration that stays out of the repository
+
+## v0.7.0-alpha - 2026-11-25
+
+### Changed
+
+- Start the game straight in borderless full screen, on black with no splash image, the window opening as the options left it and the main menu fading in
+- Drive on once a pedestrian has crossed the car's path and walks away; only one in the car's path or walking toward it fails giving way at a crossing
+
+### Added
+
+- Build the game for Linux and Windows (x86_64) from the project's export presets
+- Build an APK for Meta Quest 2, 3, 3S, and Pro with Godot's OpenXR vendors plugin; it is not yet tried on a headset
+
+### Fixed
+
+- Start the engine and drive with a Logitech G29 under G HUB, which read its D-pad as the shifter in D, so the key was refused in gear and the throttle did nothing; the shifter's D is now fifth gear
+- Look straight ahead with a wheel and no headset, the view no longer turned to the bottom right by the wheel's resting pedals, which also drifted the menus' focus
+- Stay on the scenario when a G29's shifter goes into first gear, the same button as the D-pad's down
+- Drive in VR at the headset's frame rate, not a few frames a second, with the 3D scale at 1.0, which Godot failed to draw in the window every frame once the headset had its own viewport
+
 ## v0.6.0-alpha - 2026-11-24
 
 ### Changed

@@ -14,6 +14,9 @@ config/name="VR Project [Car sim]"
 run/main_scene="res://scenes/main_menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
+config/project_settings_override="user://boot_display.cfg"
 
 [autoload]
 
@@ -21,11 +24,15 @@ XRManager="*res://autoload/xr_manager.gd"
 Settings="*res://autoload/settings.gd"
 UISounds="*res://autoload/ui_sounds.gd"
 PauseMenu="*res://autoload/pause_menu.gd"
+WheelGuard="*res://autoload/wheel_guard.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -286,6 +293,7 @@ common/physics_interpolation=true
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 
 [xr]
 
