@@ -2,9 +2,21 @@
 
 This guide covers driving the simulator: the controls on every device, starting a scenario, the
 car and its cabin, the views, driving in a headset and with a steering wheel, and how an attempt is
-judged. The reference for every control and setting is the README's
-[Controls](../README.md#controls) and [Virtual reality](../README.md#virtual-reality) sections;
-this guide walks through them in the order a drive uses them.
+judged. It is the reference for every control and setting, in the order a drive uses them.
+
+## Contents
+
+1. [Controls](#controls)
+2. [Starting a drive](#starting-a-drive)
+3. [The car](#the-car)
+4. [The cabin](#the-cabin)
+5. [Views](#views)
+6. [Driving in VR](#driving-in-vr)
+7. [Driving with a steering wheel](#driving-with-a-steering-wheel)
+8. [The exam](#the-exam)
+9. [Hills](#hills)
+10. [Settings](#settings)
+11. [Known limits](#known-limits)
 
 ## Controls
 
@@ -42,43 +54,32 @@ one, so a button does the same job on each.
     <tr><td>Recentre the view</td><td><kbd>C</kbd></td><td>Right stick click</td><td>Right stick click, or both grips held for 2 s</td><td>Right stick button</td></tr>
     <tr><td>Line the car's wheel up with a real one</td><td></td><td></td><td>Hold the real rim with both controllers for 2 s</td><td></td></tr>
     <tr><td>Driver or chase view (in VR, the desktop's view)</td><td><kbd>V</kbd></td><td>View (Select)</td><td></td><td>View</td></tr>
-    <tr><th colspan="5" align="left">The exam</th></tr>
+    <tr><th colspan="5" align="left">Menus and the exam</th></tr>
     <tr><td>Begin the attempt after the briefing</td><td><kbd>Enter</kbd></td><td>Y</td><td>Left Y</td><td>Y</td></tr>
+    <tr><td>Pause menu: open and close</td><td><kbd>Esc</kbd></td><td>Start (Menu)</td><td>Left menu button (on an Index, the left trackpad pressed)</td><td>Start (Menu)</td></tr>
+    <tr><td>In a menu: choose, go back</td><td><kbd>Enter</kbd> or <kbd>Space</kbd>, <kbd>Esc</kbd></td><td>A, B</td><td>Point and pull the trigger</td><td></td></tr>
+    <tr><td>Free the mouse, recapture it</td><td><kbd>Backspace</kbd>, click</td><td></td><td></td><td></td></tr>
+    <tr><th colspan="5" align="left">In the editor's sandboxes</th></tr>
     <tr><td>Restart the attempt</td><td><kbd>R</kbd></td><td>D-pad up</td><td>Flick the left stick up</td><td>D-pad up</td></tr>
     <tr><td>Next scenario, or in free drive the next map</td><td><kbd>N</kbd></td><td>D-pad down</td><td>Flick the left stick down</td><td>D-pad down</td></tr>
-    <tr><td>Pause menu: open and close</td><td><kbd>Esc</kbd></td><td>Start (Menu)</td><td>Left menu button</td><td>Start (Menu)</td></tr>
-    <tr><td>In a menu: choose, go back</td><td><kbd>Enter</kbd> or <kbd>Space</kbd>, <kbd>Esc</kbd></td><td>A, B</td><td>Point and pull the trigger</td><td></td></tr>
     <tr><td>Show or hide the debug HUD</td><td><kbd>F1</kbd></td><td>Left stick click</td><td>Left stick click</td><td>Left stick button</td></tr>
-    <tr><td>Free the mouse, recapture it</td><td><kbd>Backspace</kbd>, click</td><td></td><td></td><td></td></tr>
   </tbody>
 </table>
 
 The keys are the keys' places on a US layout, so they stay put on other layouts.
 
-## Contents
-
-1. [Controls](#controls)
-2. [Starting a drive](#starting-a-drive)
-3. [The car](#the-car)
-4. [The cabin](#the-cabin)
-5. [Views](#views)
-6. [Driving in VR](#driving-in-vr)
-7. [Driving with a steering wheel](#driving-with-a-steering-wheel)
-8. [The exam](#the-exam)
-9. [Hills](#hills)
-10. [Settings](#settings)
-11. [Known limits](#known-limits)
-
 ## Starting a drive
 
-The game opens the scenario sandbox, which runs every scenario in the catalogue in turn and any
-map in free drive. Each scenario starts on its briefing: what to do, and the key that begins.
+The game opens on its main menu, with **Play**, **Options**, and **Quit**. **Play** lists the
+scenarios, and choosing one loads it on its briefing, which says what to do.
 
-![The stop junction's briefing over the driver's view: follow the road, keep to 30 km/h, stop at the stop line, and Enter or Y to begin; the debug HUD's status at the top left](images/driving-guide/01-briefing.png)
+![The stop junction's briefing over the driver's view: follow the road, keep to 30 km/h, stop at the stop line, then cross the junction, with the Main menu and Begin buttons](images/driving-guide/01-briefing.png)
 
-- **Begin** with Enter or Y. The clock starts and the checks start judging.
-- **Next** (N, D-pad down) moves to the next scenario, or in free drive to the next map.
-- **Restart** (R, D-pad up) starts the attempt again from its briefing.
+- **Begin** with the panel's button, Enter, or Y. The clock starts and the checks start judging.
+- **Pause** with Esc, Start, or the left VR controller's menu button. The car, the traffic, and
+  the clock stop, and the pause menu offers **Resume**, **Options**, and **Main menu**.
+- **Options** sets the audio volumes, the 3D quality and anti-aliasing, and on a monitor the
+  window, its resolution, and V-Sync.
 
 The scenarios, in the catalogue's order:
 
@@ -94,8 +95,10 @@ The scenarios, in the catalogue's order:
 | Parallel parking | Park close to the kerb in the gap between two parked cars, not on the no-parking line | 120 s |
 | Busy junction | Through lights and a crossing in traffic that reacts to you, forcing no one to brake hard | 150 s |
 
-Free drive is a map with no checks but the contact, line, and conflict ones: drive where you like,
-and restart at any time. Maps are made with the Map Kit ([Making maps](map-guide.md)).
+Free drive is a map with no checks but the contact, line, and conflict ones. It runs from the
+editor, where the Map Kit's **Play** drives the open map ([Making maps](map-guide.md)). There, and
+in the editor's scenario sandbox, R restarts, N moves to the next scenario or map, and F1 shows or
+hides the debug HUD, which lists the faults as they are committed.
 
 ## The car
 
@@ -108,19 +111,19 @@ The car is the Kiri '86, with a six speed automatic.
   down (Ctrl, LB). From P, up goes to D and down to R. In D the gearbox picks the gear; holding
   the throttle right down for a moment kicks down a gear or two to overtake.
 - **Park** is a button of its own (P), or on a gamepad and a wheel the lever down held half a
-  second; a quicker press moves the lever down. It holds the car with a pawl, as a real one does.
+  second; a quicker press moves the lever down. It holds the car with a pawl.
 - **The pedals.** The throttle on the keys eases open as a foot would, so a tap is a part
   throttle. The brake only brakes; the throttle drives whichever way the lever says.
 - **The handbrake** holds the car still, and counts as parked in the parking scenarios.
 
 ## The cabin
 
-![The driver's view at 30 km/h in the stop junction: the cloth headliner, the interior and door mirrors on the car's own glass, and the instrument cluster in the binnacle behind the wheel, a stop sign ahead](images/driving-guide/02-cockpit.png)
+![The driver's view at 29 km/h in the stop junction: the cloth headliner, the interior and door mirrors on the car's own glass, the instrument cluster behind the wheel, and the GPS tablet on the dash, a stop sign ahead](images/driving-guide/02-cockpit.png)
 
 The instrument cluster in the binnacle shows the speed in figures and on a dial, the revolutions,
 fuel and coolant gauges, the indicator arrows, the park and reverse tell-tales, and a row of
 warning lights: engine, oil, battery, ABS, stability control, and low fuel. The speed comes from
-the wheels, as a real car's does.
+the wheels.
 
 ![The cluster close up while driving: the fuel gauge, 28 km/h, the rev counter, the coolant gauge, and the warning lights dark along its bottom](images/driving-guide/04-cluster.png)
 
@@ -139,7 +142,7 @@ head. While a mirror is picked the D-pad tilts it, and its other jobs (the indic
 next) wait. The switch lets go after six seconds untouched, and the mirrors are kept between
 drives. In VR, grip a mirror's glass and move the hand across it.
 
-![The left door mirror picked, looked at from the driver's seat: its glass brighter than the rest, showing the road behind](images/driving-guide/05-mirror.png)
+![The left door mirror picked, looked at from the driver's seat, showing the road behind](images/driving-guide/05-mirror.png)
 
 **Lights.** The indicators (Q and E, the D-pad's left and right) blink on the cluster and outside,
 and the headlights (L, X) cast dipped beams on the road.
@@ -153,7 +156,7 @@ C or the right stick click recentres it.
 V (View) switches to a chase view from behind the car. The mouse or the right stick orbits it
 round the car, the mouse wheel brings it closer or farther, and C puts it back behind.
 
-![The chase view orbited round to the car's left, at the stop junction: the car short of the stop line, the stop sign beyond](images/driving-guide/06-chase.png)
+![The chase view orbited round to the car's left, at the stop junction: the car short of the stop line, the stop sign beyond, and parked cars by the houses](images/driving-guide/06-chase.png)
 
 In VR on a desktop, the window shows an instructor's view while the driver is in the headset, from
 behind and above the car or behind the driver's shoulder; V switches between them.
@@ -170,9 +173,11 @@ starts flat.
   within 10 cm of the rim takes hold there; let go, the wheel centres itself.
 - **The buttons** are the gamepad's: right A and B its A and B, left X and Y its X and Y. On a
   Valve Index, whose hands both have A and B, the left hand's do X's and Y's jobs.
-- **The left stick** is the D-pad, flicked: left and right the indicators, up restart, down next.
+- **The left stick** is the D-pad, flicked: left and right the indicators, and in the editor's
+  sandboxes up restart and down next.
 - **The right stick** is the lever, flicked: up and down, held down to park.
-- The controllers buzz on the indicator, a gear change, a kerb, the starter, and a stall.
+- The controllers buzz on a gear change, the lever at its end, the starter, a stall, ABS starting
+  to work, a kerb, a flick of the left stick, gripping a mirror, and recentring.
 
 Controllers without face buttons (Vive wands, Windows Mixed Reality) have no layout.
 
@@ -184,7 +189,7 @@ do the gamepad's jobs (the paddles are the lever, the rim's A, B, X, Y and D-pad
 first joypad whose name holds "wheel" steers the car. The rim turns the car's own steering wheel as
 far as it turns, with no delay, up to the car's lock.
 
-The car's wheel turns 900 degrees lock to lock, two and a half turns, as a road car's does and as
+The car's wheel turns 900 degrees lock to lock, two and a half turns, as
 most wheels are set by default (Logitech's 900; Thrustmaster's 1080; direct drive bases set by
 their software). With the wheel at 900 degrees the rim and the car's wheel match all the way round;
 with more, the car reaches full lock at 450 degrees either way on the rim.
@@ -199,6 +204,8 @@ Anything else is set in `user://controls.cfg` (in the game's user folder), secti
 | `rotation` | 900 | The rim's turn lock to lock, degrees, as the wheel's software sets it |
 | `throttle_axis`, `brake_axis` | -1 | Pedals on axes of their own; -1 leaves them on the triggers |
 | `throttle_rest`, `throttle_pressed`, and the same for the brake | -1, 1 | Where each pedal rests and is fully pressed, so an inverted pedal reads right |
+| `shift_up_button`, `shift_down_button` | -1 | Paddles on buttons of their own; -1 leaves them on the shoulders |
+| `shifter_d_button`, `shifter_p_button`, `shifter_r_button` | -1 | A gear shifter's positions that put the automatic in D, P, and R; any other is N |
 
 For example, a 1080 degree wheel whose pedals rest at 1 and travel to -1 on axes 2 and 3:
 
@@ -213,6 +220,14 @@ brake_rest=1.0
 brake_pressed=-1.0
 ```
 
+A wheel that Godot sees as an unknown joypad takes these settings from a profile the game holds
+for it, for any setting the file leaves out. A Logitech G29 is set for the mode Logitech G HUB
+switches it to: its paddles move the lever, the down paddle held parks, and its shifter puts the
+automatic where the shifter is, fifth gear in D, fourth in P, reverse in R, and any other in N.
+Without G HUB it runs in its PS3 mode, with both pedals on one axis and a much shorter rim range,
+so keep G HUB running. While a wheel is connected, pedals resting at the end of an axis neither
+turn the view nor move the menus' focus.
+
 In VR with a wheel, gripping the car's own wheel is switched off: the hands are on the real one,
 and the car's turns with it. To line the two up, sit at the wheel, recentre, then hold the real
 rim at a quarter to three with both controllers in your hands for two seconds. The controllers
@@ -222,22 +237,21 @@ you move the wheel or your seat.
 
 ## The exam
 
-![The traffic lights scenario at 26 km/h: a light on green beside the road ahead](images/driving-guide/07-traffic-lights.png)
+![The traffic lights scenario at 25 km/h: a light on green beside the road ahead](images/driving-guide/07-traffic-lights.png)
 
 Each scenario's checks judge the drive as it goes: the speed limit, stopping at stop lines and on
 red, staying in lane and off solid lines and kerbs, indicating, checking the mirrors and over the
 shoulder before changing lanes or moving off, giving way, keeping a two second gap, not making
 another road user brake hard, parking in the bay, and not touching anything. Each fault is minor,
-serious, or critical, and the debug HUD lists them as they are committed, coloured by tier.
+serious, or critical.
 
 Under the default scoring, which every scenario uses, an attempt passes on reaching the end with
 at most nine minor faults and one serious one, and no critical one; a critical fault ends it at
-once. The result shows the outcome and each tier against
-its limit, and the keys to restart or go on.
+once. The result panel shows whether the attempt passed, why it ended, its time, and each fault
+with its tier and when it was committed. **Retry** drives it again, **Scenarios** goes back to the
+list, and **Main menu** to the menu.
 
-![The stop junction failed: the debug HUD's feed shows "Left the lane" and "Did not stop at the stop line", and the result panel says eliminated after 10.6 s, Critical 1, Serious 0, Minor 1, with R or D-pad up to restart and N or D-pad down for the next scenario](images/driving-guide/08-result.png)
-
-F1 (the left stick click) hides the debug HUD. In a headset it hides itself.
+![The stop junction's result: failed, the time limit ran out after 90 s with no faults recorded, and the Main menu, Scenarios, and Retry buttons](images/driving-guide/08-result.png)
 
 ## Hills
 
@@ -256,8 +270,6 @@ Project settings, set in the editor's Project Settings or in `override.cfg` besi
 
 ## Known limits
 
-- The VR controllers, the gamepad, and a steering wheel are laid out but not yet tried on the
-  hardware; the controls are tested in the game's headless tests.
 - A wheel's force feedback is not driven, only rumble; a clutch pedal is not read.
 - On a Logitech G29 the H-shifter's first to third gears are the same buttons as the D-pad's
   down, left and right, so they work the indicators (and tilt a picked mirror); its fifth gear is
