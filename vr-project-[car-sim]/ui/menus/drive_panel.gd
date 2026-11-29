@@ -15,7 +15,7 @@ const REASONS := {
 	&"timeout": "The time limit ran out",
 	&"aborted": "The attempt was stopped",
 }
-const DESKTOP_HINT := "Enter / Start: begin"
+const DESKTOP_HINT := "Enter / Y: begin"
 const VR_HINT := "Point with a controller and pull the trigger"
 
 @onready var _briefing_page: Control = %BriefingPage

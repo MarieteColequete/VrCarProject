@@ -2,8 +2,8 @@
 
 This guide covers building a map in the Godot editor with the Map Kit and its Asset Library, from
 an empty map to driving it. It assumes no earlier Godot experience. The reference for every node,
-button, and file is the README's [Maps](../README.md#maps) section; this guide walks through the
-same tools in the order a map is built.
+button, and file is the Technical Reference's [Maps](technical.md#maps) section; this guide walks
+through the same tools in the order a map is built.
 
 ## Contents
 
@@ -24,8 +24,8 @@ same tools in the order a map is built.
 
 A map is the world only: roads, lanes, markings, lights, signs, buildings, traffic, and the
 places the car may start. It holds no exam. A scenario instances a map and adds the checks and
-steps that judge a drive on it (see the README's
-[Building a scenario](../README.md#building-a-scenario)).
+steps that judge a drive on it (see the Technical Reference's
+[Building a scenario](technical.md#building-a-scenario)).
 
 Each map is one scene, `vr-project-[car-sim]/maps/<name>/<name>.tscn`, whose root node is a
 `RoadMap` with an id, a title, and a description. The game finds maps by scanning the `maps/`
@@ -275,9 +275,10 @@ The overlay button on the 3D view's toolbar also shows or hides it.
 
 A new map is flat. Hills, valleys, slopes, and raised ground come from a `Terrain`, the map's land
 as a grid of heights, shaped by terrain shapes placed from the palette. The roads are then laid
-onto that land. The pictures here show a crossroads raised onto a plateau, with hills around it.
+onto that land. The pictures here show a crossroads raised onto a plateau, with a hill, a valley,
+and a ramp around it.
 
-![A terrain map from above: a crossroads on a plateau, two hills and a valley around it, each shape's outline drawn on the land](images/map-guide/24-terrain-overview.png)
+![A terrain map from above: a crossroads on a plateau, with a hill, a valley, and a ramp around it, each shape's outline drawn on the land](images/map-guide/24-terrain-overview.png)
 
 1. **Add the land.** Under **Selection**, press **Add terrain**. The map gets a `Terrain` node the
    size of its ground, and the flat ground is turned off; both are one undo step. Select the
@@ -345,7 +346,7 @@ onto that land. The pictures here show a crossroads raised onto a plateau, with 
    signs, and props settle onto the road or the land under them. Drape again after reshaping the
    land under a road.
 
-   ![A side road draped on the land, falling away from the crossroads on the plateau](images/map-guide/31-draped-road.png)
+   ![A road draped on the land, climbing over the hill beyond the crossroads](images/map-guide/31-draped-road.png)
 
 6. **Check and drive.** Clear **Problems**, then **Play**. The car climbs and descends the land,
    and road users keep to the roads' heights.
@@ -424,31 +425,16 @@ line; if the checkpoint cannot be reached, **Problems** says so.
 `Traffic`, turn on `pedestrian`, set its `path` (a `Path3D` across the road) and its
 `body_size`, and add it to the **Crossing area**'s `pedestrians`. Then add the Crossing area to
 the `crossings` of each lane that passes it, so that traffic waits while it is in use. In the game
-the pedestrian shows as one of the two survivors of the retro characters kit, walking or
+the pedestrian is drawn as a man or a woman from Kenney's Animated Characters (Retro), walking or
 standing.
 
 **Units.** A road's `speed_limit_kmh` is in km/h; a lane's `speed_limit` is in metres per second.
 
 ## Trying a map
 
-**Play** saves the map and drives it in free drive, in the map sandbox. The controls are in the
-README's [Controls](../README.md#controls), and driving is in [Driving](driving-guide.md); in the sandbox, N moves to the next map. Enter begins
-the drive after the free drive note. The car starts with its engine running and the automatic in
-P: Shift moves the lever to D (Ctrl to R), and W drives.
-
-The driver sits in the Kiri '86's cabin, with an interior mirror and two door mirrors on the
-car's own glass. The instrument cluster in the binnacle behind the wheel shows the speed and the
-revolutions, fuel and coolant gauges, the indicator arrows, the handbrake, headlights, and reverse
-tell-tales, and the engine, oil, battery, ABS, stability, and low fuel lights.
-
-![The driver's view in sample_town at 28 km/h: the textured cabin, the interior and door mirrors, and the instrument cluster behind the steering wheel](images/map-guide/21-cockpit.png)
-
-![The instrument cluster close up: the fuel gauge, the speed at 28 km/h, the rev counter, the coolant gauge, and the warning lights along its bottom](images/map-guide/21b-cluster.png)
-
-V switches to a view from behind the car, which the mouse or the right stick orbits round the car
-and the mouse wheel brings closer or farther; C puts it back behind the car.
-
-![The view from behind the car, switched with V](images/map-guide/22-chase.png)
+**Play** saves the map and drives it in free drive, in the map sandbox; driving it is covered in
+the [User Guide](driving-guide.md). In the sandbox, Enter begins the drive after the free drive
+note, R restarts it, and N moves to the next map.
 
 With **Dev HUD when playing** on, the game shows the Dev HUD:
 
@@ -508,8 +494,8 @@ The pack file sets the pack's **title**, its short **tag** for the pane, its **c
 by itself. A folder without a pack file lists its models under Other, at their own size, solid.
 
 The repository holds models free to redistribute: CC0, or CC BY with the credit kept in the pack
-folder and in the README's Models section. Only `.glb` models are listed; an FBX model
-is not.
+folder and in the README's [Third-Party Assets](../README.md#third-party-assets). Only `.glb`
+models are listed; an FBX model is not.
 
 ## Known limits
 
@@ -519,12 +505,9 @@ is not.
   lanes**.
 - A kerb line along a kit road is judged but not drawn: the road draws its own kerb, and its
   pavement is solid.
-- Props and scenery are no longer in the palette; existing ones still work with **Next look** and
-  **Drive to checkpoint**.
+- Props and scenery are not in the palette; placed ones work with **Next look** and **Drive to
+  checkpoint**.
 - Creating, renaming, duplicating, and deleting maps cannot be undone.
-- VR controllers without face buttons (Vive wands, Windows Mixed Reality) have no layout, and
-  a steering wheel the platform does not present as a gamepad needs its axes set by hand in
-  `user://controls.cfg`; a wheel's force feedback is not driven.
 
 ## Example maps
 
@@ -532,7 +515,7 @@ is not.
 give way, oncoming traffic, signs, parked cars, buildings, and trees, so it shows the kit's
 roads, junctions, and generated lanes together.
 
-The other maps were drawn by hand, lane by lane, before the kit:
+The other maps are drawn by hand, lane by lane:
 
 | Map | What it holds |
 |---|---|
