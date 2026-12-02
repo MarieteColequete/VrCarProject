@@ -11,8 +11,8 @@ maps.
 
 ## Authors
 
-Taggerkov, Mario Cuéllar, and darioml22. The GitHub-username to name to student-number table is
-included in the WISEflow submission PDF.
+Taggerkov (VIA-343287), Mario Cuéllar, and darioml22. The GitHub-username to name to
+student-number table is included in the WISEflow submission PDF.
 
 ## AR Project
 
