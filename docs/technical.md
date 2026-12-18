@@ -33,6 +33,32 @@ geometry, so they work while the tree is paused. In the main menu the monitor sh
 headset, which Godot mirrors to the window on PC VR; while driving it shows the instructor's view
 (see Virtual reality). A standalone headset has no such window.
 
+## Kerygma telemetry
+
+The [desktop sharing setting, enabled by default](driving-guide.md#settings) controls the `DrivingTelemetry` autoload. The game ships with the scripts, GDExtension manifest and native libraries under `addons/kerygma`. A separate Rust checkout is unnecessary to run the game. For a temporary session use `godot -- --kerygma` from the directory containing `project.godot`.
+
+| Source | Published data |
+| --- | --- |
+| CarSignals and VehicleProbe | Indicated speed, drivetrain, wheel dynamics, pedals, lights and assistance transitions |
+| ExamRunner and ExamSession | Attempt number, phase, pause, steps, clock, faults and retry |
+| ScenarioResult and ScoringPolicy | Verdict, reason, duration, tier limits and counts |
+| Tablet and active speed rules | Instruction, distance and current zone limit when available |
+
+The autoload keeps one endpoint across scenes. It observes runner signals and samples the car on the scene thread. Sharing off disables its physics callback. Each enabled tick drains bounded requests, even during pause. Only changed readings are emitted. Query the current state after joining or missing events. A filtered reply means the reading is unavailable. Use `game.phase` and `exam.id` to invalidate old displays. Each new exam gets a random UTF-8 identifier, also sent as `exam_id` on events. The human-facing `exam.attempt` counter can repeat across launches. KerBot stores the exam under a separate short `VRC-` code. Choose VRCarProject in KerOBS for the interactive frame and in KerBot for `/live` and `/exam`.
+
+The canonical source is in the Kerygma repository under `code/suite/kergodot`. From there use `python3 code/suite/kergodot/install.py "/path/to/vr-project-[car-sim]"` to refresh the current desktop library. Close the editor first. The Quest preset excludes the native binaries and extension manifest. Keep the two GDScript classes in all exports.
+
+For a reproducible 30-second source, run `godot --headless --xr-mode off -s res://tests/driving_host.gd -- --kerygma`. This fixture drives the car, reports two scripted faults and retries. The normal scenario suite exercises the actual scoring rules. For Linux timing trials build release Kerux and Kerygma OBS and run `python3 tests/telemetry_bench.py /path/to/Kerygma`. The Kerygma repository contains the full catalogue and measured results in `docs/Kerygma_Godot_Guide.md`.
+
+For an OpenXR comparison use the same runtime and eye resolution in both runs. First switch sharing off, then repeat with the temporary flag. Run these from the project directory.
+
+```sh
+XR_SCALE=2.2 godot -s res://tests/xr_check.gd
+XR_SCALE=2.2 godot -s res://tests/xr_check.gd -- --kerygma
+```
+
+Connect Kerux and the Driving Exam companion during the second warm-up. Check the scenario name and live readings alongside the XR timing output. The XR check verifies the headset view and focus independently of the telemetry link. When testing the Windows export under Wine, run the Windows consumers in the same Wine prefix so they can open the game's named pipe.
+
 ## Virtual reality
 
 OpenXR is enabled in `project.godot` together with the Mobile renderer, the renderer Godot

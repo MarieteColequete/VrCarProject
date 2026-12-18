@@ -26,7 +26,30 @@ var _resolutions: Array[Vector2i] = []
 @onready var _vsync_check: CheckBox = %VSyncCheck
 
 
+var _status_interval := 0.0
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree() or not %Sharing.visible:
+		return
+	_status_interval -= delta
+	if _status_interval <= 0.0:
+		_status_interval = 0.5
+		_host_status()
+
+func _host_status() -> void:
+	var service = get_node("/root/DrivingTelemetry")
+	var stats: Dictionary = service.host.stats()
+	if not stats.is_empty():
+		%HostStatus.text = "Hosting  ·  %s  ·  %d connected" % [stats.endpoint, stats.connected]
+	else:
+		%HostStatus.text = service.host.error if Settings.sharing_enabled() else "Sharing off"
+
 func _ready() -> void:
+	%Sharing.visible = OS.get_name() in ["Windows", "Linux", "macOS"]
+	%RateStepper.set_items(PackedStringArray(["10 Hz", "20 Hz", "30 Hz", "60 Hz"]))
+	%RateStepper.item_selected.connect(func(index): Settings.set_rate(Settings.RATES[index]))
+	%ShareCheck.toggled.connect(Settings.set_sharing)
+	Settings.telemetry_changed.connect(_host_status)
 	for bus in _sliders:
 		var slider: HSlider = _sliders[bus]
 		slider.value_changed.connect(_on_volume_changed.bind(bus))
@@ -73,6 +96,9 @@ func focus_first() -> void:
 
 ## Updates every control from the current Settings without triggering changes.
 func refresh() -> void:
+	%ShareCheck.set_pressed_no_signal(Settings.sharing_enabled())
+	%RateStepper.select(Settings.RATES.find(Settings.publication_rate))
+	_host_status()
 	for bus in _sliders:
 		var value: float = Settings.get_volume(bus) * 100.0
 		(_sliders[bus] as HSlider).set_value_no_signal(value)
@@ -129,6 +155,8 @@ func _on_defaults_pressed() -> void:
 ## through every option in one list, top to bottom, then the buttons.
 func _setup_focus_chain(include_display: bool) -> void:
 	var chain: Array[Control] = [%MasterSlider, %MusicSlider, %SfxSlider]
+	if %Sharing.visible:
+		chain.append_array([%ShareCheck, %RateStepper])
 	if include_display:
 		chain.append_array([_display_stepper, _resolution_stepper, _vsync_check])
 	chain.append_array([_scale_stepper, _msaa_stepper, %DefaultsButton, %BackButton])

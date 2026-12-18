@@ -41,6 +41,7 @@ var _bake: Bake
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	get_node("/root/DrivingTelemetry").observe(self)
 	session.restart_requested.connect(_reload)
 	session.step_changed.connect(_show_gps_step)
 	session.finished.connect(func(result: ScenarioResult) -> void:

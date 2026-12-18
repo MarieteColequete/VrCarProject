@@ -260,6 +260,20 @@ with the brake.
 
 ## Settings
 
+### Share a drive with local applications
+
+Desktop telemetry is on by default. Change **Share game telemetry** in **Options → Kerygma**. The change applies immediately. Choose 10, 20, 30 or 60 Hz with the arrows. Start at 30 Hz for a stream. Use **Back** to save. **Defaults** restores sharing at 30 Hz.
+
+![Options panel with Kerygma hosting and the publication rate selector](images/kerygma-settings.png)
+
+- **For an instructor**, open Kerux and select **VR Driving Test**. Match the endpoint printed in Options when more than one game is running.
+- **For a stream**, select **Driving Exam** in Kerygma OBS, choose that endpoint and copy **Driving HUD** into an OBS Browser Source at 1920 × 1080. Begin a drive to reveal the instruments.
+- **To stop**, turn sharing off. Returning to the menu clears the readings and keeps the listener available for the next drive.
+
+Local applications can read the dashboard, controls, navigation, faults and results. The interface excludes player identity and headset or controller poses. It cannot change the car or exam. Standalone Quest has no telemetry option. See [the technical reference](technical.md#kerygma-telemetry) for the data flow.
+
+### Project settings
+
 Project settings, set in the editor's Project Settings or in `override.cfg` beside the game:
 
 | Setting | Values | What it sets |

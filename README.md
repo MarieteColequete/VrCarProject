@@ -9,6 +9,15 @@ All game logic is a functional ECS on a fixed 60 Hz tick, with the road users th
 threads. Godot handles rendering, physics, XR, and the editor, where the Map Kit add-on builds the
 maps.
 
+## Kerygma
+
+The game uses [Kerygma](https://gitlab.com/taggerkov/kerygma), an IPC protocol through which a game
+shares its public data with other programs on the same machine. Desktop builds share the drive and
+the exam with tools such as stream overlays, bots and the Kerux inspector, which then need not read
+the game's memory. It is currently available for testing only. The [User
+Guide](docs/driving-guide.md#share-a-drive-with-local-applications) shows how to share a drive, and
+the [Technical Reference](docs/technical.md#kerygma-telemetry) what is published.
+
 ## Authors
 
 Taggerkov (VIA-343287), Mario Cuéllar, and darioml22. The GitHub-username to name to
@@ -92,12 +101,13 @@ headless:
 godot --headless --xr-mode off --fixed-fps 60 --path 'vr-project-[car-sim]' -s res://tests/run_tests.gd
 ```
 
-The Linux, Windows, and Quest presets in `export_presets.cfg` export to `builds/`. They need Godot
+The Linux, Windows, macOS and Quest presets in `export_presets.cfg` export to `builds/`. They need Godot
 4.7's export templates, and the Quest preset also Godot's Android build template, a JDK 17 or 21,
 and an Android SDK with build-tools and platform 36:
 
 ```
 godot --headless --path 'vr-project-[car-sim]' --export-release "Linux" ../builds/linux/VrCarSim.x86_64
 godot --headless --path 'vr-project-[car-sim]' --export-release "Windows" ../builds/windows/VrCarSim.exe
+godot --headless --path 'vr-project-[car-sim]' --export-release "macOS" ../builds/VrCarSim-macOS-Universal.zip
 godot --headless --path 'vr-project-[car-sim]' --export-debug "Quest" ../builds/quest/VrCarSim.apk
 ```

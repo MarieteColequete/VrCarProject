@@ -13,6 +13,25 @@ extends Node
 ##   project reads before the window opens ([code]application/config/project_settings_override[/code]),
 ##   so the game starts in its window as it will stay rather than resizing once this autoload runs.
 
+signal telemetry_changed
+const RATES := [10, 20, 30, 60]
+var share_telemetry := true
+var publication_rate := 30
+var _launch_share := false
+
+func sharing_enabled() -> bool:
+	return share_telemetry or _launch_share
+
+func set_sharing(enabled: bool) -> void:
+	_launch_share = false
+	share_telemetry = enabled
+	telemetry_changed.emit()
+
+func set_rate(rate: int) -> void:
+	publication_rate = rate if rate in RATES else 30
+	telemetry_changed.emit()
+
+
 const SAVE_PATH := "user://settings.cfg"
 const BOOT_PATH := "user://boot_display.cfg"
 
@@ -58,6 +77,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	reset_to_defaults(false)
 	load_settings()
+	_launch_share = "--kerygma" in OS.get_cmdline_user_args()
 	apply_all()
 	save_boot_display()
 
@@ -70,6 +90,8 @@ func reset_to_defaults(apply := true) -> void:
 	vsync = true
 	render_scale = 1.0
 	msaa = 1
+	publication_rate = 30
+	set_sharing(true)
 	if apply:
 		apply_all()
 
@@ -201,6 +223,8 @@ func save_settings() -> void:
 	config.set_value("video", "vsync", vsync)
 	config.set_value("video", "render_scale", render_scale)
 	config.set_value("video", "msaa", msaa)
+	config.set_value("kerygma", "share", share_telemetry)
+	config.set_value("kerygma", "rate", publication_rate)
 	var error := config.save(SAVE_PATH)
 	if error != OK:
 		push_warning("Settings: could not save settings (error %d)." % error)
@@ -237,3 +261,5 @@ func load_settings() -> void:
 	vsync = bool(config.get_value("video", "vsync", vsync))
 	render_scale = clampf(float(config.get_value("video", "render_scale", render_scale)), 0.25, 2.0)
 	msaa = clampi(int(config.get_value("video", "msaa", msaa)), 0, MSAA_LEVELS.size() - 1)
+	set_rate(int(config.get_value("kerygma", "rate", 30)))
+	set_sharing(config.get_value("kerygma", "share", true) == true)

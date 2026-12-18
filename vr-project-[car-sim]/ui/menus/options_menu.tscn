@@ -115,6 +115,43 @@ horizontal_alignment = 2
 modulate = Color(1, 1, 1, 0.5)
 layout_mode = 2
 
+[node name="Sharing" type="VBoxContainer" parent="VBox/Columns/AudioSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="VBox/Columns/AudioSection/Sharing"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Kerygma"
+
+[node name="Controls" type="HBoxContainer" parent="VBox/Columns/AudioSection/Sharing"]
+layout_mode = 2
+
+[node name="ShareCheck" type="CheckBox" parent="VBox/Columns/AudioSection/Sharing/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Share telemetry"
+
+[node name="RateStepper" type="HBoxContainer" parent="VBox/Columns/AudioSection/Sharing/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Maximum vehicle sampling frequency"
+script = ExtResource("2_stepper")
+
+[node name="Privacy" type="Label" parent="VBox/Columns/AudioSection/Sharing"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Local apps can read driving data and exam results."
+
+[node name="HostStatus" type="Label" parent="VBox/Columns/AudioSection/Sharing"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sharing off"
+autowrap_mode = 3
+
 [node name="VideoSection" type="VBoxContainer" parent="VBox/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3

@@ -9,3 +9,6 @@ CLAUDE.local.md
 
 # Exported builds (export_presets.cfg)
 /builds/
+
+# Course material (slides and their transcriptions), kept local
+/XR/
